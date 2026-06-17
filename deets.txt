@@ -1,0 +1,33 @@
+triggers: 5
+order_insert_trigger: before inserting an order
+    checks quantity is positive.
+    calculates loyalty points (15% of order value) and updates the customer's points.
+    inserts in transaction table
+book_borrow_trigger: after updating a BookCopies row
+    adds 1 point for every book to customer's loyalty points.
+    inserts a transaction
+    reduces available book copies.
+book_return_trigger: after updating a BookCopies row
+    increases available book copies 
+event_schedule_trigger: before inserting an event
+    ensures the event datetime is not in the past
+    checks if duration is positive.
+item_price_trigger: before updating an item
+    prevents negative prices.
+
+procedures: 14
+    CustomerPkg_InsertCustomer: inserts a new customer.
+    CustomerPkg_UpdateCustomer: updates customer details.
+    CustomerPkg_DeleteCustomer: deletes a customer (not used in frontend).
+    CustomerPkg_GetCustomerTransactions: retrieves a customer's transaction history.
+    StaffPkg_InsertStaff: inserts a new staff member.
+    ItemPkg_InsertItem: inserts a new item with price validation.
+    TransactionTypePkg_InsertTransactionType: inserts a new transaction type.
+    BookTitlePkg_InsertBookTitle: inserts a new book title.
+    BookCopyPkg_InsertBookCopy: inserts a new book copy.
+    ArtistPkg_InsertArtist: inserts a new artist.
+    OrderPkg_PlaceOrder: places an order with a generated order ID and quantity check.
+    BookPkg_BorrowBook: borrows a book copy, checking availability.
+    BookPkg_ReturnBook: returns a book copy.
+    EventPkg_ScheduleEvent: schedules a new music event with a generated event ID.
+    EventPkg_GetUpcomingEvents: retrieves upcoming events (not used in frontend).
